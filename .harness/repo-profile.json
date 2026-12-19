@@ -1,0 +1,67 @@
+{
+  "version": "2.0",
+  "updatedAt": "2026-12-16T02:09:15.702Z",
+  "detected": {
+    "stack": {
+      "react": true,
+      "vite": true,
+      "nextjs": false,
+      "supabase": false,
+      "edgeFunctions": false,
+      "zustand": true,
+      "jotai": false,
+      "tanstackQuery": false,
+      "dexie": false,
+      "telegramMiniApp": false,
+      "cloudflareWorkers": false
+    },
+    "backend": {
+      "functions": [],
+      "customAuthHelpers": [],
+      "mfaHelpers": [],
+      "tokenHelpers": []
+    },
+    "frontend": {
+      "stores": [
+        {
+          "file": "src/store/useDownloadStore.ts",
+          "name": "useDownloadStore"
+        },
+        {
+          "file": "src/store/useGrabberStore.ts",
+          "name": "useGrabberStore"
+        },
+        {
+          "file": "src/store/useSettingsStore.ts",
+          "name": "useSettingsStore"
+        }
+      ],
+      "resetLocations": [],
+      "mfaFlagName": null,
+      "hasMutationQueue": false,
+      "privacyAxes": {}
+    },
+    "database": {
+      "migrationCount": 0,
+      "tableCount": 0,
+      "securityDefinerRpcCount": 0,
+      "tablesWithUserId": [],
+      "privacyAxisTables": {}
+    }
+  },
+  "overrides": {
+    "piiTables": [],
+    "serverOwnedColumns": {},
+    "sensitiveFunctions": [],
+    "centralizedEnvVars": [],
+    "storeScopes": {},
+    "privacyGuards": []
+  },
+  "baseline": {
+    "dbSecurity": [],
+    "backendAuth": [],
+    "frontendIsolation": [],
+    "domainInvariants": [],
+    "edgeContracts": []
+  }
+}

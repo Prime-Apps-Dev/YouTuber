@@ -1,0 +1,75 @@
+{
+  "appId": "com.borissmiyan.youtuber",
+  "productName": "YouTuber",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-electron/**/*"
+  ],
+  "mac": {
+    "icon": "build/icon.icns",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "target": [
+      {
+        "target": "dmg",
+        "arch": ["x64", "arm64"]
+      },
+      {
+        "target": "zip",
+        "arch": ["x64", "arm64"]
+      }
+    ],
+    "category": "public.app-category.utilities",
+    "identity": null,
+    "hardenedRuntime": false,
+    "gatekeeperAssess": false
+  },
+  "win": {
+    "icon": "build/icon.png",
+    "artifactName": "${productName}-${version}-win-${arch}.${ext}",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true
+  },
+  "dmg": {
+    "title": "YouTuber",
+    "icon": "build/icon.icns",
+    "background": "build/dmg-background.png",
+    "iconSize": 100,
+    "window": {
+      "width": 660,
+      "height": 420
+    },
+    "contents": [
+      {
+        "x": 160,
+        "y": 195,
+        "type": "file"
+      },
+      {
+        "x": 500,
+        "y": 195,
+        "type": "link",
+        "path": "/Applications"
+      },
+      {
+        "x": 330,
+        "y": 345,
+        "type": "file",
+        "path": "build/ИНСТРУКЦИЯ-УСТАНОВКИ.txt"
+      }
+    ]
+  }
+}

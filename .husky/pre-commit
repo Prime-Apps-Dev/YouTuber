@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+set -e
+
+node scripts/verify-no-test-tampering.mjs
+node scripts/verify-diff-budget.mjs
+node scripts/verify-no-secrets.mjs
+node scripts/verify-no-debug-leftovers.mjs
+if [ -f .harness/repo-profile.json ]; then
+  node scripts/harness-profile.mjs --check
+fi
+if [ -f .harness/learned-rules.json ]; then
+  node scripts/harness-learn.mjs --verify-fixtures
+fi
+node scripts/harness-run.mjs --changed
+node scripts/verify-component-budget.mjs --staged
+node scripts/verify-design-system.mjs --staged
+if [ -f node_modules/.bin/lint-staged ]; then
+  npx lint-staged
+fi

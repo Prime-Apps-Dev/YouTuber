@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --accent: 239 68 68; /* Red 500 */
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  overflow-x: hidden;
+}
+
+/* Tabular numbers for download speeds, sizes, time, percentages */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Premium Ether Design Scrollbar --- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(113, 113, 122, 0.25) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(113, 113, 122, 0.2);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background-clip: content-box;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(113, 113, 122, 0.5);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: rgba(161, 161, 170, 0.7);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+input,
+textarea,
+button,
+select {
+  user-select: text;
+  outline: none !important;
+}
+
+:focus {
+  outline: none !important;
+}
+
+/* --- macOS Window Dragging --- */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag,
+button,
+input,
+select,
+textarea,
+a,
+[role="button"] {
+  -webkit-app-region: no-drag;
+}
+
